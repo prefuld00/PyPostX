@@ -1,0 +1,32 @@
+---
+description: Never publish private paths or NNTP credentials in docs/README
+alwaysApply: true
+---
+
+# Private configuration — do not publish
+
+Never write the operator's real values from `PyPostX.conf` (or live paths/credentials)
+into:
+
+- `README.md`
+- `docs/**`
+- `CHANGELOG.md` examples
+- `systemd/*.service` (keep placeholders only)
+- commit messages, PR descriptions, or issue text intended for GitHub
+
+## Forbidden to copy into docs
+
+- Personal absolute paths (e.g. `/home/<user>/Desktop/...`, real monitor/output dirs)
+- NNTP host, username, password
+- Any other live secrets
+
+## Allowed in docs
+
+- Placeholders only: `news.example.com`, `/home/username/...`, `YOUR_USER`, `/path/to/PyPostX`
+- Setting **names**: `monitor_dir`, `output_dir`, `nntp_host`, `nntp_user`, `nntp_pass`
+- Generic folder names relative to `work_dir`: `usenet_tmp/`, `usenet_error/`, `data/`, `logs/`
+
+Operator credentials and paths are edited only in **`PyPostX.conf`** (gitignored).
+Commit **`PyPostX.conf.example`** with placeholders. Security/obfuscation locks live in
+`src/pypostx/config.py` and cannot be disabled via the conf file. When documenting, say
+"set in `PyPostX.conf`" — do not quote the user's live values.

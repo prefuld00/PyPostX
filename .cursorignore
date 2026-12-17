@@ -1,0 +1,24 @@
+# Keep agent/indexer away from local runtime and secrets
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+usenet_upload/
+usenet_tmp/
+usenet_error/
+nzb2/
+data/
+logs/
+test_file/
+example/
+integrity/
+sfv_check/
+*.nzb
+*.rar
+*.par2
+*.sfv
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+__pycache__/

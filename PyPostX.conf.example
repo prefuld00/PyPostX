@@ -1,0 +1,248 @@
+# =============================================================================
+# PyPostX.conf.example — operator settings only (ngPost-style)
+# =============================================================================
+# Copy to PyPostX.conf and edit locally:
+#   cp PyPostX.conf.example PyPostX.conf
+#   chmod 600 PyPostX.conf
+#
+# Search order at start:
+#   1) ./PyPostX.conf  (project root)
+#   2) ./PyPostX.conf  (current working directory)
+#   3) ~/.config/pypostx/PyPostX.conf
+#
+# NEVER commit a live PyPostX.conf with real host/user/password/paths.
+#
+# Security / obfuscation / secret file modes are not configured here.
+# Those settings are in src/pypostx/config.py
+# (COMPRESS, GEN_NAME, GEN_PASS, OBFUSCATE, HISTORY_MODE, DB_MODE, …).
+# They are re-applied after every conf load and cannot be set in this file.
+# Change them only if you know what you are doing. Prefer the defaults:
+# encrypted RAR, full article obfuscation, and 0600 for history/SQLite.
+# =============================================================================
+
+##############################################################
+## Paths
+##############################################################
+
+## Drop folder for new releases (files or scene folders)
+monitor_dir = /path/usenet_upload
+
+## Where finished NZB files are written
+output_dir = /path/nzb_output
+
+## Optional. Root for data/, logs/, usenet_tmp/, usenet_error/.
+## Default: the directory that contains ./pypostx.
+# work_dir = /path/to/PyPostX
+
+## Optional. SFV-preflight quarantine directory name under work_dir.
+# error_dir_name = usenet_error
+
+##############################################################
+## Groups
+##############################################################
+
+## Comma-separated newsgroups (posted on all of them)
+groups = alt.binaries.test,alt.binaries.misc
+
+##############################################################
+##                   servers section                        ##
+##############################################################
+
+[server]
+host = news.example.com
+port = 563
+ssl  = true
+user = YOUR_USER
+pass = YOUR_PASSWORD
+connection = 40
+enabled = true
+nzbCheck = true
+
+## example (disabled second provider)
+#[server]
+#host = news.otherprovider.com
+#port = 563
+#ssl  = true
+#user = myOtherUser
+#pass = myOtherPass
+#connection = 15
+#enabled = false
+#nzbCheck = true
+
+##############################################################
+## NNTmux / newznab-tmux (nzbadd after successful Usenet post)
+## See docs/11-newznab-nzbadd.md
+##
+## Master switch [newznab] enabled = true|false.
+## One indexer: put url + apikey in [newznab].
+## Several indexers: add [newznab.name] blocks (inherit defaults from [newznab]).
+##############################################################
+
+[newznab]
+## Master switch (false = skip all indexer uploads)
+enabled = false
+## Defaults for targets (optional category / path / nfo / TLS / timeout)
+cat = 5000
+path = /api/v2/nzbadd
+upload_nfo = true
+## Verify TLS certificates (false only allowed for loopback / private hosts)
+ssl_verify = true
+## Required opt-in before a plaintext http:// url is accepted
+allow_plaintext = false
+## Keep <meta type="password"> (the archive password) in the uploaded NZB
+upload_password_meta = false
+timeout_sec = 60
+## Single-indexer shortcut (omit [newznab.*] blocks). The scheme is mandatory:
+#url = https://indexer.example.com
+#apikey = YOUR_API_KEY
+
+## Example second / named indexer (repeat [newznab.<name>] as needed):
+#[newznab.local]
+#enabled = true
+#url = http://indexer.example.com
+#apikey = YOUR_API_KEY
+#cat = 5000
+## http:// needs this opt-in; https:// does not:
+#allow_plaintext = true
+
+##############################################################
+## Post-check (STAT after POST) — see docs/07-post-check.md
+##############################################################
+
+## On/off switch is [server] nzbCheck above (maps to post_check).
+## These tune the gate. Defaults match the settings defaults.
+
+## Max verify → repost → re-verify cycles
+post_check_rounds = 3
+
+## Sleep before each STAT round (seconds)
+post_check_delay_sec = 0
+
+## Per-article STAT retries on connection errors
+post_check_stat_retries = 3
+
+##############################################################
+## Upload
+##############################################################
+
+## Parallel posting worker threads
+threads = 8
+
+## NNTP socket timeout (seconds)
+nntp_timeout_sec = 30
+
+## Reconnect pooled sockets idle longer than this (seconds)
+nntp_max_idle_sec = 90
+
+## Max POST attempts per article (new Message-ID each try)
+retry = 5
+
+## Max upload pass cycles over remaining articles
+upload_rounds = 20
+
+## Sleep between upload rounds (seconds)
+upload_round_backoff_sec = 15
+
+## Max jobs waiting in the job queue
+job_queue_max = 32
+
+## Max articles waiting in the uploader queue
+article_queue_max = 64
+
+## Prep parallelism (jobs still prepare one at a time)
+prepare_concurrency = 1
+
+##############################################################
+## RAR / PAR2 / articles
+##############################################################
+
+## Path to the rar binary
+rar_path = /usr/bin/rar
+
+## RAR volume size in MiB (0 = one archive; not Usenet article size)
+rar_size = 500
+
+## Path to the par2 binary
+par2_path = /usr/bin/par2
+
+## PAR2 recovery percent over the RAR set (0 = skip PAR2)
+par2_pct = 100
+
+## Memory cap for par2 -m (MiB)
+par2_memory_mb = 8192
+
+## Master switch for PAR2 (also skipped when par2_pct = 0)
+gen_par2 = true
+
+## Raw bytes per NNTP article (yEnc segment size)
+article_size = 716800
+
+##############################################################
+## Monitor / cleanup
+##############################################################
+
+## Seconds between monitor directory scans
+monitor_sec_delay_scan = 1
+
+## Unchanged scans required before a source is stable
+stability_checks = 3
+
+## Seconds between stability checks
+stability_interval_sec = 1
+
+## Delete original under monitor_dir after NZB + COMPLETED
+rm_posted = true
+
+## Verify scene SFVs before RAR/PAR2/POST (fail → usenet_error/)
+sfv_preflight_check = true
+
+##############################################################
+## Disk / reconnect / watchdog
+##############################################################
+
+## Free bytes that must remain before RAR/PAR2 (OS headroom)
+min_free_bytes = 2147483648
+
+## Multiplier on source size for prep disk estimate
+disk_space_multiplier = 2.5
+
+## First NNTP reconnect backoff (seconds)
+reconnect_initial_sec = 5
+
+## Max reconnect backoff (seconds)
+reconnect_max_sec = 300
+
+## Extra random reconnect delay (seconds)
+reconnect_jitter_sec = 2
+
+## Watchdog poll interval (seconds)
+watchdog_interval_sec = 10
+
+## No progress for this long → stuck (seconds)
+no_progress_sec = 600
+
+## Max worker heartbeat age before unhealthy (seconds)
+worker_heartbeat_sec = 120
+
+##############################################################
+## Language / Logging
+##############################################################
+
+## Setting-help language pack under lang/ (help texts only; runtime logs stay English).
+## Shipped packs:
+##   english     (en)
+##   german      (de, deutsch)
+## More languages: open a pull request with lang/<name>.conf (see README).
+language = english
+
+## DEBUG | INFO | WARNING | ERROR (--fulldebug forces DEBUG)
+log_level = INFO
+
+## Rotate log after this many bytes
+log_max_bytes = 10485760
+
+## How many rotated logs to keep
+log_backup_count = 10
+
+## history_mode / db_mode are locked to 0600 in src/pypostx/config.py
+## (history CSV and SQLite hold secrets — cannot be set here).

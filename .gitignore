@@ -1,0 +1,65 @@
+# Runtime (created on start)
+usenet_upload/
+usenet_tmp/
+usenet_error/
+nzb2/
+data/
+logs/
+
+# Local operator config (secrets) — commit only PyPostX.conf.example
+PyPostX.conf
+
+# Local / test artifacts (never commit)
+test_file/
+example/
+integrity/
+sfv_check/
+defekt/
+nzb/
+*.nzb
+*.nfo
+*.rar
+*.par2
+!tests/fixtures/**/*.nzb
+!tests/fixtures/**/*.nfo
+
+# Secrets
+.env
+.env.*
+secrets/
+*.pem
+*.key
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+
+# Tooling / caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+.cache/
+bandit-report.*
+
+# Editor / local AI / OS
+.idea/
+.vscode/
+.claude/
+.cursor/*
+!.cursor/rules/
+!.cursor/rules/**
+*.swp
+*~
+.DS_Store
+Thumbs.db

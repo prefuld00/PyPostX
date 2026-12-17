@@ -1,0 +1,3 @@
+# PyPostX has no runtime pip dependencies (stdlib only).
+# Install the project in editable mode via:  python3 -m pip install -e .
+# Or run:  ./install.sh

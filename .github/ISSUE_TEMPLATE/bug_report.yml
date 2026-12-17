@@ -1,0 +1,59 @@
+name: Bug report
+description: Something does not work as documented
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. **Never paste** live `PyPostX.conf`, NNTP passwords, RAR passwords, or personal home paths.
+        Security issues → follow docs/SECURITY.md (private reporting), not this form.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What went wrong in one or two sentences?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `./pypostx --version`
+      placeholder: 1.5.21
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Minimal steps on a test setup (placeholders for paths/hosts).
+      placeholder: |
+        1. Copy PyPostX.conf.example → PyPostX.conf
+        2. Drop a folder into monitor_dir
+        3. …
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Include scrubbed log lines or `./pypostx --status` fields if useful (no secrets).
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: OS
+      options:
+        - Debian / Ubuntu
+        - Other Linux
+        - Other
+    validations:
+      required: true
